@@ -1,13 +1,16 @@
 /* Start-up, the slow camera, the light through the day, automatic quality, and everything that keeps it alive for days unattended.
    Options (add to the address, e.g. index.html?time=13):
      time=0..24     hold a fixed hour instead of following the clock     cycle=N  a whole day every N minutes
-     scale=0.3..1   fix the render resolution instead of adapting        fps=30   cap the frame rate */
+     scale=0.3..1   fix the render resolution instead of adapting        fps=30   cap the frame rate
+     tv=1           run even in a TV's browser, which can crash the TV */
 (function () {
   'use strict';
   var T = THREE, Q = {}, c = AQ.hex, KEY = 'aquarium-v2';
   location.search.slice(1).split('&').forEach(function (s) { var a = s.split('='); if (a[0]) Q[a[0]] = decodeURIComponent(a[1] || '1'); });
   var canvas = document.getElementById('sea'), veil = document.getElementById('veil'), renderer;
   function fail(msg) { veil.className = ''; veil.textContent = msg; }
+  // A TV's browser has far too little graphics memory for this (it can restart the whole set), so stop before anything is loaded or drawn.
+  if (/SMART-?TV|SmartTV|Tizen|Web0S|webOS|BRAVIA|AFT[A-Z]|HbbTV/.test(navigator.userAgent) && !Q.tv) { fail('This aquarium is too heavy for a TV’s web browser. Please open it on a computer.'); return; }
   try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance', stencil: false }); }
   catch (e) { fail('This screen’s browser cannot draw 3D (WebGL 2 is missing or turned off).'); return; }
   renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.toneMapping = T.NoToneMapping; // colour is finished in our own shaders
