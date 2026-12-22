@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aquarium</title>
+<meta name="claude:search" content="A full-screen, true-to-life 3D public aquarium that runs by itself on a TV or spare monitor. Real scanned sea life - sea turtle, manta and stingrays, octopus, camouflaged scorpionfish, lionfish, parrotfish - drifts slowly round a coral reef with glowing jellyfish while the camera pans almost unnoticeably. Also called an ambient screensaver or virtual fish tank.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="license" href="CREDITS.md">
+<style>
+html,body{height:100%;margin:0;background:#021226;overflow:hidden;cursor:none}
+body{display:grid;place-items:center}
+#stage{line-height:0}
+#sea{display:block}
+#veil{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:1.2em;padding:24px;text-align:center;background:linear-gradient(#0b4f7a,#021226);color:#cfe6ee;font:400 clamp(16px,1.3vw,46px)/1.4 system-ui,sans-serif;transition:opacity 5s ease}
+#veil.gone{opacity:0;pointer-events:none}
+#track{width:min(40vw,18em);height:2px;background:rgba(207,230,238,.18)}
+#bar{height:100%;background:#cfe6ee;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="sea" aria-label="A living aquarium"></canvas></div>
+<div id="veil"><div>Filling the tank</div><div id="track"><div id="bar"></div></div></div>
+<script src="vendor/three.global.js"></script>
+<script src="js/util.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/reef.js"></script>
+<script src="js/animals.js"></script>
+<script src="js/octopus.js"></script>
+<script src="js/jelly.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
